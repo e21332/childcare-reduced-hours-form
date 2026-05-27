@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>育兒期間減少工時申請書</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      /* 確保滿版欄位在所有裝置上都能自適應縮放 */
+      .full-width-field {
+        width: 100%;
+        margin-top: 0.5rem;
+      }
+      .full-width-field select,
+      .full-width-field textarea {
+        width: 100%;
+        box-sizing: border-box; /* 確保 padding 不會撐破寬度 */
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <h1>育兒期間減少工時申請書</h1>
+      </header>
+
+      <form id="childcareReducedHoursForm" novalidate>
+        <section class="form-section employee-info-section" aria-labelledby="employee-section">
+          <h2 id="employee-section">申請人資料</h2>
+          <div class="field-grid">
+            <label>單位<input id="textbox1-1" name="textbox1-1" type="text" autocomplete="organization"></label>
+            <label>員工姓名<input id="textbox1-2" name="textbox1-2" type="text" autocomplete="name"></label>
+            <label>員工編號<input id="textbox1-3" name="textbox1-3" type="text"></label>
+            <label>職稱<input id="textbox1-4" name="textbox1-4" type="text"></label>
+          </div>
+
+          <div class="children-grid">
+            <label>子女姓名 1<input id="textbox1-5" name="textbox1-5" type="text"></label>
+            <label>年齡 1<input id="textbox1-10" name="textbox1-10" type="number" min="0"></label>
+            <label>子女姓名 2<input id="textbox1-6" name="textbox1-6" type="text"></label>
+            <label>年齡 2<input id="textbox1-11" name="textbox1-11" type="number" min="0"></label>
+            <label>子女姓名 3<input id="textbox1-7" name="textbox1-7" type="text"></label>
+            <label>年齡 3<input id="textbox1-12" name="textbox1-12" type="number" min="0"></label>
+            <label>子女姓名 4<input id="textbox1-8" name="textbox1-8" type="text"></label>
+            <label>年齡 4<input id="textbox1-13" name="textbox1-13" type="number" min="0"></label>
+            <label>子女姓名 5<input id="textbox1-9" name="textbox1-9" type="text"></label>
+            <label>年齡 5<input id="textbox1-14" name="textbox1-14" type="number" min="0"></label>
+          </div>
+        </section>
+
+        <section class="form-section reason-section" aria-labelledby="reason-section">
+          <h2 id="reason-section">減少工時原因</h2>
+          <div class="choice-list">
+            <label><input id="checkbox1-1" name="checkbox1-1" type="checkbox"> 育有12歲以下子女送托於合格立案托兒機構</label>
+            <label><input id="checkbox1-2" name="checkbox1-2" type="checkbox"> 育有12歲以下子女送托於居家托育(保母)</label>
+            <label><input id="checkbox1-3" name="checkbox1-3" type="checkbox"> 育有12歲以下子女於國民小學就讀(勾選本項前二項免勾選)</label>
+          </div>
+        </section>
+
+        <section class="form-section pickup-section" aria-labelledby="pickup-section">
+          <h2 id="pickup-section">接送說明</h2>
+          <div class="field-grid">
+            <div class="field-group">
+              <label for="textbox2-1">工作地點(工作與接送地應不同)</label>
+              <input id="textbox2-1" name="textbox2-1" type="text">
+            </div>
+            <div class="field-group">
+              <label for="textbox2-2">托兒機構/托育單位/學校名稱：</label>
+              <input id="textbox2-2" name="textbox2-2" type="text">
+            </div>
+            <div class="field-group">
+              <label for="textbox2-3">托育單位/學校地址：</label>
+              <input id="textbox2-3" name="textbox2-3" type="text">
+            </div>
+            <div class="field-group">
+              <label for="textbox2-4">送托/上課時間：</label>
+              <input id="textbox2-4" name="textbox2-4" type="text">
+            </div>
+        </section>
+
+        <section class="form-section attachment-section" aria-labelledby="attachment-section">
+          <h2 id="attachment-section">檢附文件</h2>
+          <div class="choice-list">
+            <label><input id="checkbox2-1" name="checkbox2-1" type="checkbox"> 子女關係證明文件(如戶口名簿)(已就讀國小者本項免勾/免繳)</label>
+            <label><input id="checkbox2-2" name="checkbox2-2" type="checkbox"> 送托或在學文件(如學生證/繳費證明/保母證)</label>
+          </div>
+        </section>
+
+        <section class="form-section month-plan-section" aria-labelledby="month-section">
+          <h2 id="month-section">申請月份與天數</h2>
+          <div class="month-grid">
+            <label>民國年<input id="textbox3-1" name="textbox3-1" type="text" inputmode="numeric"></label>
+            <label>第 1 月<select id="textbox3-2" name="textbox3-2" required></select></label>
+            <label>第 2 月<select id="textbox3-3" name="textbox3-3"></select></label>
+            <label>第 3 月<select id="textbox3-4" name="textbox3-4"></select></label>
+            <label>申請天數<input id="textbox3-5" name="textbox3-5" type="number" min="1" max="15"></label>
+          </div>
+        </section>
+
+        <section class="form-section details-container-section" aria-labelledby="detail-section">
+          <h2 id="detail-section">申請明細</h2>
+          <div id="detailRows" class="detail-rows"></div>
+        </section>
+
+        <section class="form-section approval-section" aria-labelledby="approval-note-section">
+          <h2 id="approval-note-section">審核說明</h2>
+          <div class="full-width-field">
+            <label for="approvalNotesList">異常日期清單</label>
+            <select id="approvalNotesList" name="approvalNotesList" size="4"></select>
+          </div>
+        </section>
+
+        <section class="form-section signature-section" aria-labelledby="sign-section">
+          <h2 id="sign-section">簽名欄位</h2>
+          <div class="field-grid">
+            <label>申請人<input id="textbox20-1" name="textbox20-1" type="text"></label>
+            <label>申請日期<input id="textbox20-2" name="textbox20-2" type="text"></label>
+          </div>
+          <div class="full-width-field">
+            <label for="textbox20-3">備註</label>
+            <textarea id="textbox20-3" name="textbox20-3" rows="3"></textarea>
+          </div>
+        </section>
+
+        <div class="action-bar">
+          <button type="submit">送出申請</button>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const source = document.getElementById("textbox1-2");
+        const target = document.getElementById("textbox20-1");
+        const dateTarget = document.getElementById("textbox20-2");
+        const form = document.getElementById("childcareReducedHoursForm");
+
+        // 定義格式化時間的函式
+        function updateTimestamp() {
+          if (!dateTarget) return;
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          const formatted = `${now.getFullYear()}/${pad(now.getMonth() + 1)}/${pad(now.getDate())} ` +
+                            `${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+          dateTarget.value = formatted;
+        }
+
+        // 處理申請人姓名同步
+        if (source && target) {
+          source.addEventListener("blur", function () {
+            target.value = source.value;
+          });
+        }
+
+        // 1. 頁面載入時先設定初始日期
+        updateTimestamp();
+
+        // 2. 監聽表單異動，只要資料有變更就更新日期
+        if (form) {
+          form.addEventListener("input", function (e) {
+            // 如果變動的不是日期欄位本身，就更新時間
+            if (e.target.id !== "textbox20-2") {
+              updateTimestamp();
+            }
+          });
+        }
+      });
+    </script>
+    <script type="module" src="js/main.js?v=20260506-simple-name-sync"></script>
+  </body>
+</html>
